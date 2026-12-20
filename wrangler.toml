@@ -1,0 +1,21 @@
+name = "barbearia"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
+
+# Site (HTML, CSS, JS): pasta docs/. Só os pedidos /api/* passam pelo Worker.
+[assets]
+directory = "./docs"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Banco de dados: Durable Object com armazenamento persistente (SQLite, gratuito).
+[[durable_objects.bindings]]
+name = "BARBEARIA"
+class_name = "Barbearia"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Barbearia"]
+
+[vars]
+TIMEZONE = "America/Sao_Paulo"
