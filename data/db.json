@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "settings": {
+    "shopName": "Barbearia Navalha de Ouro",
+    "tagline": "Tradição, estilo e cuidado em cada corte.",
+    "address": "Rua das Tesouras, 123 - Centro",
+    "phone": "(11) 99999-0000",
+    "whatsapp": "5511999990000",
+    "instagram": "@barbearianavalhadeouro",
+    "slotInterval": 30,
+    "hours": [
+      {
+        "open": "09:00",
+        "close": "18:00",
+        "closed": true
+      },
+      {
+        "open": "09:00",
+        "close": "19:00",
+        "closed": false
+      },
+      {
+        "open": "09:00",
+        "close": "19:00",
+        "closed": false
+      },
+      {
+        "open": "09:00",
+        "close": "19:00",
+        "closed": false
+      },
+      {
+        "open": "09:00",
+        "close": "19:00",
+        "closed": false
+      },
+      {
+        "open": "09:00",
+        "close": "20:00",
+        "closed": false
+      },
+      {
+        "open": "08:00",
+        "close": "17:00",
+        "closed": false
+      }
+    ],
+    "adminPasswordHash": "eccf52625f5f87a4ee9d82123ad12e3b:850cb4e423773dfa21e33970cb06cbd20ac9de2bc82b9e63dcadb902d69660f788f8a9864c7a6d6b8ba05e2667b42c9f11bdbded1802dca23231f058ee1b5cd0"
+  },
+  "services": [
+    {
+      "id": "svc_corte",
+      "name": "Corte Clássico",
+      "description": "Tesoura e máquina com acabamento na navalha.",
+      "price": 45,
+      "duration": 30,
+      "active": true
+    },
+    {
+      "id": "svc_degrade",
+      "name": "Corte Degradê",
+      "description": "Degradê moderno desenhado sob medida.",
+      "price": 50,
+      "duration": 30,
+      "active": true
+    },
+    {
+      "id": "svc_corte_barba",
+      "name": "Corte + Barba",
+      "description": "Combo completo: corte e barba com toalha quente.",
+      "price": 80,
+      "duration": 60,
+      "active": true
+    },
+    {
+      "id": "svc_barba",
+      "name": "Barba Terapia",
+      "description": "Modelagem, toalha quente e hidratação da barba.",
+      "price": 40,
+      "duration": 30,
+      "active": true
+    },
+    {
+      "id": "svc_infantil",
+      "name": "Corte Infantil",
+      "description": "Atendimento com paciência e carinho para os pequenos.",
+      "price": 35,
+      "duration": 30,
+      "active": true
+    },
+    {
+      "id": "svc_platinado",
+      "name": "Platinado / Coloração",
+      "description": "Descoloração e tonalização com produtos premium.",
+      "price": 180,
+      "duration": 90,
+      "active": true
+    }
+  ],
+  "barbers": [
+    {
+      "id": "bar_rafael",
+      "name": "Rafael Souza",
+      "specialty": "Cortes clássicos e degradê",
+      "bio": "12 anos de experiência e mão firme na tesoura.",
+      "workDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "active": true,
+      "color": "#c8963e"
+    },
+    {
+      "id": "bar_marcos",
+      "name": "Marcos Lima",
+      "specialty": "Barba e navalha",
+      "bio": "Especialista em barbearia tradicional e toalha quente.",
+      "workDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "active": true,
+      "color": "#8a6a4a"
+    },
+    {
+      "id": "bar_bruno",
+      "name": "Bruno Alves",
+      "specialty": "Degradê e coloração",
+      "bio": "Apaixonado por visagismo e cores.",
+      "workDays": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "active": true,
+      "color": "#4f6d7a"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt_d90c6170a77d",
+      "code": "FRXEZM",
+      "serviceId": "svc_corte",
+      "barberId": "bar_rafael",
+      "serviceName": "Corte Clássico",
+      "barberName": "Rafael Souza",
+      "date": "2026-12-21",
+      "time": "10:00",
+      "duration": 30,
+      "price": 45,
+      "customerName": "João Pedro",
+      "customerPhone": "(11) 98888-1111",
+      "notes": "Degradê baixo",
+      "status": "scheduled",
+      "createdAt": "2026-12-20T13:38:32.779Z"
+    },
+    {
+      "id": "apt_3cf3dc9ae2a9",
+      "code": "3DPLDW",
+      "serviceId": "svc_corte_barba",
+      "barberId": "bar_marcos",
+      "serviceName": "Corte + Barba",
+      "barberName": "Marcos Lima",
+      "date": "2026-12-22",
+      "time": "14:00",
+      "duration": 60,
+      "price": 80,
+      "customerName": "Carlos Eduardo",
+      "customerPhone": "(11) 97777-2222",
+      "notes": "",
+      "status": "scheduled",
+      "createdAt": "2026-12-20T13:38:32.780Z"
+    }
+  ]
+}

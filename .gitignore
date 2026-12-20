@@ -1,0 +1,7 @@
+venv/
+node_modules/
+out/
+.env
+*.mp3
+*.flac
+__pycache__/
