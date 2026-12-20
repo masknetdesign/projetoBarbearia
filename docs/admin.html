@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0e0d">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Administrativo — Barbearia</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="admin-page">
+  <div class="barber-stripe" aria-hidden="true"></div>
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="/assets/logo.svg" alt="" class="login-logo" width="84" height="84">
+      <span class="eyebrow">Painel administrativo</span>
+      <h1 id="loginShopName">Barbearia</h1>
+      <p class="muted">Entre com a senha de administrador para gerenciar a agenda, os serviços e a equipe.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="adminPassword">Senha</label>
+          <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Digite sua senha" required>
+        </div>
+        <p class="form-error hidden" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">Entrar no painel</button>
+      </form>
+      <a href="/" class="back-site">← Voltar ao site de agendamento</a>
+    </div>
+  </div>
+
+  <div id="adminApp" class="admin-shell hidden">
+    <aside class="admin-sidebar">
+      <a class="brand" href="/" aria-label="Ir para o site">
+        <img src="/assets/logo.svg" alt="" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <strong id="sidebarShopName">Barbearia</strong>
+          <small>Painel administrativo</small>
+        </span>
+      </a>
+      <nav class="admin-nav" aria-label="Seções do painel">
+        <button type="button" class="admin-nav-btn is-active" data-tab="overview"><span class="nav-ico">▦</span> Visão geral</button>
+        <button type="button" class="admin-nav-btn" data-tab="appointments"><span class="nav-ico">▤</span> Agendamentos <span class="nav-badge" id="pendingBadge">0</span></button>
+        <button type="button" class="admin-nav-btn" data-tab="services"><span class="nav-ico">✂</span> Serviços</button>
+        <button type="button" class="admin-nav-btn" data-tab="barbers"><span class="nav-ico">☺</span> Profissionais</button>
+        <button type="button" class="admin-nav-btn" data-tab="settings"><span class="nav-ico">⚙</span> Horários &amp; configurações</button>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm btn-block">Ver site</a>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm btn-block">Sair</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <span class="eyebrow" id="adminTodayLabel">Hoje</span>
+          <h1 id="adminPageTitle">Visão geral</h1>
+        </div>
+        <button type="button" id="refreshBtn" class="btn btn-outline btn-sm">↻ Atualizar</button>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-tab" data-tab-panel="overview">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Agenda de hoje</h2><p class="muted" id="todayDateLabel"></p></div>
+              <button type="button" class="btn btn-ghost btn-sm" data-goto-tab="appointments">Ver todos</button>
+            </div>
+            <div id="todayAppointments" class="appt-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Próximos agendamentos</h2><p class="muted">Confirmados e aguardando atendimento.</p></div>
+            </div>
+            <div id="upcomingAppointments" class="appt-list"></div>
+          </div>
+        </section>
+
+        <section class="admin-tab hidden" data-tab-panel="appointments">
+          <div class="panel">
+            <div class="filters">
+              <div class="field">
+                <label for="filterDate">Data</label>
+                <input type="date" id="filterDate">
+              </div>
+              <div class="field">
+                <label for="filterStatus">Status</label>
+                <select id="filterStatus">
+                  <option value="">Todos os status</option>
+                  <option value="scheduled">Agendado</option>
+                  <option value="completed">Concluído</option>
+                  <option value="cancelled">Cancelado</option>
+                  <option value="no_show">Não compareceu</option>
+                </select>
+              </div>
+              <div class="field grow">
+                <label for="filterSearch">Buscar</label>
+                <input type="search" id="filterSearch" placeholder="Nome, telefone ou código">
+              </div>
+              <button type="button" class="btn btn-ghost" id="clearFiltersBtn">Limpar filtros</button>
+            </div>
+            <p class="muted" id="appointmentsCount"></p>
+            <div id="appointmentsList" class="appt-list"></div>
+          </div>
+        </section>
+
+        <section class="admin-tab hidden" data-tab-panel="services">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Serviços</h2><p class="muted">O que seus clientes podem agendar.</p></div>
+              <button type="button" class="btn btn-primary" id="addServiceBtn">+ Novo serviço</button>
+            </div>
+            <div id="servicesList" class="manage-list"></div>
+          </div>
+        </section>
+
+        <section class="admin-tab hidden" data-tab-panel="barbers">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Profissionais</h2><p class="muted">Equipe e dias de atendimento.</p></div>
+              <button type="button" class="btn btn-primary" id="addBarberBtn">+ Novo profissional</button>
+            </div>
+            <div id="barbersList" class="manage-list"></div>
+          </div>
+        </section>
+
+        <section class="admin-tab hidden" data-tab-panel="settings">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Dados da barbearia</h2><p class="muted">Essas informações aparecem no site de agendamento.</p></div>
+            </div>
+            <form id="settingsForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="setShopName">Nome da barbearia *</label>
+                <input id="setShopName" name="shopName" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="setTagline">Frase de destaque</label>
+                <input id="setTagline" name="tagline" maxlength="140">
+              </div>
+              <div class="field">
+                <label for="setAddress">Endereço</label>
+                <input id="setAddress" name="address" maxlength="160">
+              </div>
+              <div class="field">
+                <label for="setPhone">Telefone exibido</label>
+                <input id="setPhone" name="phone" maxlength="30">
+              </div>
+              <div class="field">
+                <label for="setWhatsapp">WhatsApp (só números, com DDI)</label>
+                <input id="setWhatsapp" name="whatsapp" inputmode="tel" maxlength="15" placeholder="5511999990000">
+              </div>
+              <div class="field">
+                <label for="setInstagram">Instagram</label>
+                <input id="setInstagram" name="instagram" maxlength="60" placeholder="@suaBarbearia">
+              </div>
+              <div class="field">
+                <label for="setSlotInterval">Intervalo entre horários</label>
+                <select id="setSlotInterval" name="slotInterval">
+                  <option value="15">15 minutos</option>
+                  <option value="20">20 minutos</option>
+                  <option value="30">30 minutos</option>
+                  <option value="45">45 minutos</option>
+                  <option value="60">60 minutos</option>
+                </select>
+              </div>
+              <fieldset class="hours-fieldset">
+                <legend>Horário de funcionamento</legend>
+                <div id="hoursEditor" class="hours-editor"></div>
+              </fieldset>
+              <p class="form-error hidden" id="settingsError" role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Salvar configurações</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Senha de acesso</h2><p class="muted">Altere a senha do painel administrativo.</p></div>
+            </div>
+            <form id="passwordForm" class="form-grid narrow-form" novalidate>
+              <div class="field">
+                <label for="currentPassword">Senha atual</label>
+                <input type="password" id="currentPassword" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="newPassword">Nova senha (mínimo 6 caracteres)</label>
+                <input type="password" id="newPassword" autocomplete="new-password" minlength="6" required>
+              </div>
+              <div class="field">
+                <label for="confirmPassword">Confirmar nova senha</label>
+                <input type="password" id="confirmPassword" autocomplete="new-password" minlength="6" required>
+              </div>
+              <p class="form-error hidden" id="passwordError" role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="savePasswordBtn">Alterar senha</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="adminDialog" class="dialog dialog-wide">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h3 id="adminDialogTitle"></h3>
+        <button type="button" class="icon-btn" id="adminDialogClose" aria-label="Fechar">✕</button>
+      </div>
+      <div id="adminDialogContent"></div>
+    </div>
+  </dialog>
+
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog" class="dialog-body">
+      <h3 id="confirmTitle">Confirmar</h3>
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost">Voltar</button>
+        <button value="ok" class="btn btn-danger" id="confirmOkBtn">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

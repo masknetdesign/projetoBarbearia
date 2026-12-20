@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0e0d">
+  <meta name="description" content="Agendamento online para barbearia: escolha o serviço, o profissional e o melhor horário.">
+  <title>Barbearia — Agendamento Online</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="client-page">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <div class="barber-stripe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Início">
+        <img src="/assets/logo.svg" alt="" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <strong id="brandName">Barbearia</strong>
+          <small id="brandTagline">Agendamento online</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#agendar" class="nav-link">Agendar</a>
+        <a href="#meus" class="nav-link">Meus horários</a>
+        <button type="button" id="installBtn" class="btn btn-sm btn-outline hidden">Instalar app</button>
+        <a href="/admin" class="nav-link nav-admin" title="Painel administrativo">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow" id="heroEyebrow">Barbearia &amp; estilo</span>
+          <h1 id="heroTitle">Seu estilo,<br><em>na hora certa.</em></h1>
+          <p class="hero-tagline" id="heroTagline">Agende seu corte, barba ou cuidado pessoal em poucos toques, sem filas e sem espera.</p>
+          <div class="hero-actions">
+            <a href="#agendar" class="btn btn-primary btn-lg">Agendar horário</a>
+            <a href="#meus" class="btn btn-ghost btn-lg">Já tenho agendamento</a>
+          </div>
+          <ul class="hero-info">
+            <li id="heroAddress">Carregando...</li>
+            <li id="heroPhone"></li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <img src="/assets/logo.svg" alt="" class="hero-logo">
+          <div class="float-card float-card-a">
+            <span class="float-dot"></span>
+            <div><strong>Agenda aberta</strong><small>Horários em tempo real</small></div>
+          </div>
+          <div class="float-card float-card-b">
+            <div><strong>Confirmação imediata</strong><small>Com código de atendimento</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agendar">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Agendamento online</span>
+          <h2>Reserve seu horário</h2>
+          <p>Escolha o serviço, o profissional e o melhor horário para você. Leva menos de um minuto.</p>
+        </div>
+
+        <div class="booking-layout">
+          <aside class="booking-side">
+            <ol class="steps" id="bookingSteps" aria-label="Etapas do agendamento">
+              <li data-step="1" class="is-active"><span class="step-num">1</span><span>Serviço</span></li>
+              <li data-step="2"><span class="step-num">2</span><span>Profissional</span></li>
+              <li data-step="3"><span class="step-num">3</span><span>Data e horário</span></li>
+              <li data-step="4"><span class="step-num">4</span><span>Seus dados</span></li>
+            </ol>
+            <div class="side-summary" id="bookingSummary" aria-live="polite">
+              <h4>Resumo</h4>
+              <p class="muted">Suas escolhas aparecerão aqui.</p>
+            </div>
+          </aside>
+
+          <div class="booking-card" id="bookingCard">
+            <div class="booking-loading" id="bookingLoading">
+              <span class="spinner" aria-hidden="true"></span>
+              <p>Carregando serviços e profissionais...</p>
+            </div>
+            <div class="booking-error hidden" id="bookingError">
+              <h3>Não foi possível carregar a agenda</h3>
+              <p id="bookingErrorText">Verifique sua conexão e tente novamente.</p>
+              <button type="button" class="btn btn-primary" id="retryConfigBtn">Tentar novamente</button>
+            </div>
+
+            <div id="bookingWizard" class="hidden">
+              <section class="wizard-step" data-step="1">
+                <div class="step-head">
+                  <span class="step-count">Passo 1 de 4</span>
+                  <h3>Qual serviço você deseja?</h3>
+                </div>
+                <div class="service-grid" id="serviceGrid"></div>
+              </section>
+
+              <section class="wizard-step hidden" data-step="2">
+                <div class="step-head">
+                  <button type="button" class="back-link" data-back="1">← Voltar</button>
+                  <span class="step-count">Passo 2 de 4</span>
+                  <h3>Com quem você quer agendar?</h3>
+                </div>
+                <div class="barber-grid" id="barberGrid"></div>
+              </section>
+
+              <section class="wizard-step hidden" data-step="3">
+                <div class="step-head">
+                  <button type="button" class="back-link" data-back="2">← Voltar</button>
+                  <span class="step-count">Passo 3 de 4</span>
+                  <h3>Escolha o dia e o horário</h3>
+                </div>
+                <div class="date-scroller" id="dateScroller" role="group" aria-label="Escolha a data"></div>
+                <div class="date-alt">
+                  <label for="customDate">Ou escolha outra data</label>
+                  <input type="date" id="customDate">
+                </div>
+                <div class="slots-area" id="slotsArea">
+                  <p class="muted" id="slotsHint">Selecione uma data para ver os horários disponíveis.</p>
+                  <div class="slots-grid" id="slotsGrid"></div>
+                </div>
+              </section>
+
+              <section class="wizard-step hidden" data-step="4">
+                <div class="step-head">
+                  <button type="button" class="back-link" data-back="3">← Voltar</button>
+                  <span class="step-count">Passo 4 de 4</span>
+                  <h3>Confirme seus dados</h3>
+                </div>
+                <div class="mini-summary" id="step4Summary"></div>
+                <form id="bookingForm" novalidate>
+                  <div class="field">
+                    <label for="customerName">Nome completo *</label>
+                    <input id="customerName" name="customerName" autocomplete="name" placeholder="Ex.: João da Silva" required maxlength="80">
+                    <span class="field-error" id="nameError"></span>
+                  </div>
+                  <div class="field">
+                    <label for="customerPhone">WhatsApp / telefone *</label>
+                    <input id="customerPhone" name="customerPhone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-0000" required maxlength="20">
+                    <span class="field-error" id="phoneError"></span>
+                  </div>
+                  <div class="field">
+                    <label for="customerNotes">Observações (opcional)</label>
+                    <textarea id="customerNotes" name="customerNotes" rows="2" maxlength="300" placeholder="Ex.: degradê baixo, alergia a produto..."></textarea>
+                  </div>
+                  <p class="form-error hidden" id="bookingFormError" role="alert"></p>
+                  <button type="submit" class="btn btn-primary btn-lg btn-block" id="confirmBtn">Confirmar agendamento</button>
+                  <p class="fineprint">Ao confirmar, você receberá um código para consultar ou cancelar seu horário.</p>
+                </form>
+              </section>
+            </div>
+
+            <div id="bookingSuccess" class="success-panel hidden" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="meus">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="eyebrow">Consulta</span>
+          <h2>Meus agendamentos</h2>
+          <p>Consulte pelo código recebido ou pelo telefone informado no agendamento.</p>
+        </div>
+        <div class="lookup-card">
+          <form id="lookupForm" class="lookup-form" novalidate>
+            <div class="field">
+              <label for="lookupQuery">Código ou telefone</label>
+              <input id="lookupQuery" placeholder="Ex.: ABC123 ou (11) 99999-0000" autocomplete="off" required>
+            </div>
+            <button class="btn btn-primary" type="submit" id="lookupBtn">Consultar</button>
+          </form>
+          <p class="form-error hidden" id="lookupError" role="alert"></p>
+        </div>
+        <div id="lookupResults" class="lookup-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="info">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Horário de funcionamento</h3>
+            <ul id="hoursList" class="hours-list"></ul>
+          </div>
+          <div class="info-card">
+            <h3>Onde estamos</h3>
+            <p id="addressText" class="info-line"></p>
+            <p id="phoneText" class="info-line"></p>
+            <p id="socialText" class="info-line"></p>
+            <a id="whatsappLink" class="btn btn-outline" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> <span id="footerShopName">Barbearia</span> — Agendamento online.</div>
+      <div><a href="#agendar">Agendar</a> · <a href="#meus">Meus agendamentos</a> · <a href="/admin">Painel administrativo</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog" class="dialog-body">
+      <h3 id="confirmTitle">Confirmar</h3>
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost" id="confirmCancelBtn">Voltar</button>
+        <button value="ok" class="btn btn-danger" id="confirmOkBtn">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>
